@@ -1,0 +1,22 @@
+tasks:
+  installDeps:
+    name: Install dependencies
+    description: Install npm dependencies from the lockfile.
+    command: |
+      npm ci
+    triggeredBy:
+      - postDevcontainerStart
+
+services:
+  devServer:
+    name: Next.js Dev Server
+    description: Run the Next.js development server on port 3000.
+    commands:
+      start: |
+        if [ ! -f .env.local ]; then
+          cp .env.example .env.local
+          echo "Created .env.local from .env.example. Update it with your Supabase project URL and key."
+        fi
+        npm run dev
+      ready: |
+        curl -sf http://localhost:3000 > /dev/null
