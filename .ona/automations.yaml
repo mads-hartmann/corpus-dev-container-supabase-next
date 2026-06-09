@@ -1,0 +1,44 @@
+tasks:
+  installDeps:
+    name: Install dependencies
+    description: Install npm dependencies and seed a local env file for the dev server.
+    command: |
+      npm install
+      if [ ! -f .env.local ]; then
+        cp .env.example .env.local
+        echo "Created .env.local from .env.example. Update it with your Supabase project URL and key."
+      fi
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+
+  build:
+    name: Build
+    description: Create a production build of the Next.js app.
+    command: |
+      npm run build
+    triggeredBy:
+      - manual
+    dependsOn:
+      - installDeps
+
+  lint:
+    name: Lint
+    description: Run ESLint over the project.
+    command: |
+      npm run lint
+    triggeredBy:
+      - manual
+    dependsOn:
+      - installDeps
+
+services:
+  dev:
+    name: Next.js dev server
+    description: Run the Next.js development server on port 3000.
+    commands:
+      start: |
+        npm run dev
+      ready: |
+        curl -s -o /dev/null http://localhost:3000
