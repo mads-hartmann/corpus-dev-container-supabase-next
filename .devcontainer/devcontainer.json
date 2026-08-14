@@ -1,0 +1,4 @@
+{
+  "name": "Next.js Supabase Starter",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22"
+}
